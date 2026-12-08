@@ -11,7 +11,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./App.css";
 
-// Lazy load Doctor Dashboard
 const DoctorPanel = lazy(() => import("./pages/DoctorPanel"));
 
 function App() {
@@ -21,17 +20,14 @@ function App() {
 
             <Suspense
                 fallback={
-                    <h2 className="loading">
-                        Loading Doctor Dashboard...
-                    </h2>
+                    <div className="page-container">
+                        <h2>Loading doctor tools...</h2>
+                    </div>
                 }
             >
                 <Routes>
-
-                    {/* Public Route */}
                     <Route path="/" element={<LoginPage />} />
 
-                    {/* Protected Patient Routes */}
                     <Route element={<ProtectedRoute />}>
                         <Route
                             path="/book"
@@ -44,7 +40,6 @@ function App() {
                         />
                     </Route>
 
-                    {/* Doctor Only Route */}
                     <Route element={<ProtectedRoute requiredRole="doctor" />}>
                         <Route
                             path="/doctor"
@@ -52,12 +47,10 @@ function App() {
                         />
                     </Route>
 
-                    {/* 404 Route */}
                     <Route
                         path="*"
                         element={<h2>404 - Page Not Found</h2>}
                     />
-
                 </Routes>
             </Suspense>
         </>
