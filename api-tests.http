@@ -1,0 +1,48 @@
+
+@baseUrl = http://localhost:5000/api/v1
+
+@doctorToken = PASTE_DOCTOR_TOKEN_HERE
+
+
+### ========================================
+### DOCTOR LOGIN
+### ========================================
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "doctor@medislot.com",
+    "password": "Doctor@123"
+}
+
+
+### ========================================
+### GET DOCTOR APPOINTMENTS
+### ========================================
+
+GET {{baseUrl}}/appointments/doctor
+Authorization: Bearer {{doctorToken}}
+
+
+### ========================================
+### GET ALL DOCTORS
+### ========================================
+
+GET {{baseUrl}}/doctors
+
+
+### ========================================
+### UPDATE APPOINTMENT STATUS
+### ========================================
+
+PATCH {{baseUrl}}/appointments/PASTE_APPOINTMENT_ID_HERE/status
+Authorization: Bearer {{doctorToken}}
+
+
+### ========================================
+### TOGGLE DOCTOR AVAILABILITY
+### ========================================
+
+PATCH {{baseUrl}}/doctors/PASTE_DOCTOR_ID_HERE
+Authorization: Bearer {{doctorToken}}
